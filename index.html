@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayan Biswas | Portfolio</title>
+<link rel="icon" href="pic.jpg" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #111111;
+    --secondary: #222222;
+    --light: #f9f9f9;
+    --white: #ffffff;
+    --accent: #6c63ff;
+    --gradient: linear-gradient(135deg, #a78bfa, #f9a8d4, #ffdde1);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Outer Container */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    max-width: 1200px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Gradient Border */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 4px;
+    border-radius: 15px;
+    background: var(--gradient);
+    background-size: 300% 300%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: borderMove 6s linear infinite;
+}
+
+@keyframes borderMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Sidebar */
+aside {
+    background: var(--secondary);
+    color: var(--white);
+    padding: 2rem 1rem;
+    text-align: center;
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+aside:hover {
+    background: #333;
+}
+aside img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    animation: floatPic 4s ease-in-out infinite;
+}
+@keyframes floatPic {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+aside h1 {
+    margin-top: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+}
+aside p {
+    font-weight: 500;
+    margin: 0.5rem 0 1rem;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+/* Contact & Social */
+.contact p, .social a {
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--white);
+    transition: color 0.3s ease;
+}
+.social a:hover {
+    color: #f9a8d4;
+}
+
+/* Main */
+main {
+    padding: 2rem;
+}
+section {
+    margin-bottom: 2rem;
+    animation: slideUp 0.6s ease-in-out;
+}
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    position: relative;
+}
+section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient);
+    border-radius: 5px;
+    animation: underlineGrow 1s ease;
+}
+@keyframes underlineGrow {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+/* Cards */
+.edu-item, .exp-item, .cert-item, .project-item {
+    background: var(--light);
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.edu-item:hover, .exp-item:hover, .cert-item:hover, .project-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+}
+
+/* Skills */
+.skills .skill {
+    margin-bottom: 0.8rem;
+}
+.skills span {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+.bar {
+    background: #ddd;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    background: var(--accent);
+    animation: growBar 1.5s ease-out;
+}
+@keyframes growBar {
+    from { width: 0; }
+    to { width: var(--bar-width); }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- SIDEBAR -->
+    <aside>
+        <img src="pic.jpg" alt="Sayan Biswas">
+        <h1>Sayan Biswas</h1>
+        <p>AI/ML Enthusiast | Data Analyst</p>
+        <div class="contact">
+            <p><strong>Email:</strong> sayanbiswas1826@gmail.com</p>
+            <p><strong>Phone:</strong> +91 6289733997</p>
+        </div>
+        <div class="social">
+            <p><a href="https://www.linkedin.com/in/sayan-biswas-a34885253" target="_blank">LinkedIn</a></p>
+            <p><a href="https://github.com/ByteSculptor18" target="_blank">GitHub</a></p>
+            <p><a href="https://leetcode.com/u/ByteSculptor/" target="_blank">LeetCode</a></p>
+            <p><a href="https://www.instagram.com/_s_a_y_a_n______________/?__pwa=1" target="_blank">Instagram</a></p>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+        <section>
+            <h2>Profile</h2>
+            <p>Enthusiastic Computer Science student specializing in AI/ML with strong DSA skills and extensive LeetCode experience. Skilled in developing and deploying ML/DL models for healthcare and predictive analytics. Experienced in reinforcement learning for UAV control. Proficient in Python, C++, and database systems.</p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="edu-item">
+                <h3>B.Tech in CSE (AI & ML)</h3>
+                <p>Narula Institute of Technology | 2022–2026 | CGPA: 7.5</p>
+            </div>
+        </section>
+
+        <section class="skills">
+            <h2>Skills & Expertise</h2>
+            <div class="skill"><span><b>C++</b> 95%</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+            <div class="skill"><span><b>Python</b> 90%</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="skill"><span><b>Java</b> 80%</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div class="skill"><span><b>C</b> 85%</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="skill"><span><b>MySQL</b> 90%</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="skill"><span><b>MongoDB</b> 75%</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div class="skill"><span><b>PL/SQL</b> 75%</span><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+            <div class="skill"><span><b>NumPy, Pandas, Matplotlib, Scikit-learn</b> 80%</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="skill"><span><b>DSA</b> 95%</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+            <div class="skill"><span><b>Machine Learning</b> 85%</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="skill"><span><b>Deep Learning</b> 80%</span><div class="bar"><div class="bar-fill" style="width:88%"></div></div></div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="project-item">
+                <h3>Brain Tumor Detection Using Deep Learning</h3>
+                <ul>
+                    <li>Built CNN model leveraging VGG16.</li>
+                    <li>Applied preprocessing & augmentation.</li>
+                    <li>Created efficient data pipelines.</li>
+                    <li>Achieved 92% test accuracy.</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <h3>Customer Churn Prediction</h3>
+                <ul>
+                    <li>Built churn model using telecom dataset.</li>
+                    <li>Applied SMOTE for imbalance.</li>
+                    <li>Trained multiple models, chose Random Forest.</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <h3>AI-Integrated Chatbot</h3>
+                <ul>
+                    <li>Developed using Express.js & MongoDB.</li>
+                    <li>Stored conversations in DB.</li>
+                    <li>Tested APIs via Postman.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Work Experience</h2>
+            <div class="exp-item">
+                <h3>Research Intern – ScholarLab Foundation</h3>
+                <ul>
+                    <li>Worked on RL for UAV control.</li>
+                    <li>Implemented algorithms in simulation.</li>
+                    <li>Developed multi-agent UAV systems.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Hobbies & Interests</h2>
+            <div class="hobbies">
+                <div class="hobby">🏏 Cricket</div>
+                <div class="hobby">⚽ Football</div>
+                <div class="hobby">🎧 Audio Books</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Certifications</h2>
+            <div class="cert-item">C & C++ – Aptech</div>
+            <div class="cert-item">MySQL – Great Learning</div>
+            <div class="cert-item">Deep Learning – Great Learning</div>
+            <div class="cert-item">Advanced Excel – Great Learning</div>
+            <div class="cert-item">Data Analysis – Udemy</div>
+            <div class="cert-item">Machine Learning – Udemy</div>
+            <div class="cert-item">Django with Python – Ardent Computech</div>
+            <div class="cert-item">MongoDB – Ardent Computech</div>
+            <div class="cert-item">Fundamentals of AI – IIT Guwahati</div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
